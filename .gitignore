@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+.env
+
+# Root Node.js
+node_modules/
+package-lock.json
+npm-debug.log*
+
+# ML artifacts / large files
+backend/data/model.pkl
+backend/data/gold_data.csv
+backend/data/feature_names.json
+
+# Synthea raw data
+synthea/
+data/synthea/
+
+# Next.js
+frontend/.next/
+frontend/node_modules/
+frontend/.env.local
+
+# Databricks
+*.dbc
+
+# OS
+.DS_Store
+
+*.zip
+stitch_preview/

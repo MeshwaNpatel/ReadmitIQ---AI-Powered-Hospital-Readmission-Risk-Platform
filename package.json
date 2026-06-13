@@ -1,0 +1,27 @@
+{
+  "name": "patient-readmission-predictor",
+  "version": "1.0.0",
+  "description": "> AI-powered 30-day hospital readmission risk prediction with SHAP explanations, LLM clinical summaries, medication tracking, intervention logging, and escalation monitoring — built end-to-end from raw EHR data to a deployed production web application.",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MeshwaNpatel/patient-readmission-predictor.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/MeshwaNpatel/patient-readmission-predictor/issues"
+  },
+  "homepage": "https://github.com/MeshwaNpatel/patient-readmission-predictor#readme",
+  "dependencies": {
+    "playwright": "^1.60.0"
+  }
+}

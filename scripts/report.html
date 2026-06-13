@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>ReadmitIQ — Project Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather:wght@300;400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Merriweather', Georgia, serif;
+    color: #1a1a1a;
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.8;
+  }
+
+  .page {
+    padding: 64px 72px;
+    max-width: 100%;
+    position: relative;
+  }
+
+  .page-break { page-break-after: always; }
+
+  /* ── Cover ── */
+  .cover {
+    padding: 72px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-bottom: none;
+  }
+
+  .cover-top {
+    border-bottom: 3px solid #1a1a1a;
+    padding-bottom: 24px;
+    margin-bottom: 48px;
+  }
+
+  .cover-top .project-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #4338ca;
+    margin-bottom: 16px;
+  }
+
+  .cover-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 34pt;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+    color: #0f0f0f;
+    margin-bottom: 8px;
+  }
+
+  .cover-subtitle {
+    font-family: 'Inter', sans-serif;
+    font-size: 13pt;
+    font-weight: 400;
+    color: #555;
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  .cover-description {
+    font-size: 11pt;
+    color: #444;
+    line-height: 1.8;
+    max-width: 580px;
+    margin-top: 32px;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .meta-block label {
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #999;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .meta-block p {
+    font-family: 'Inter', sans-serif;
+    font-size: 10pt;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0;
+  }
+
+  .meta-block p.light {
+    font-weight: 400;
+    color: #444;
+    font-size: 9pt;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .stat-item .num {
+    font-family: 'Inter', sans-serif;
+    font-size: 22pt;
+    font-weight: 800;
+    color: #4338ca;
+    line-height: 1;
+  }
+
+  .stat-item .lbl {
+    font-family: 'Inter', sans-serif;
+    font-size: 8pt;
+    font-weight: 500;
+    color: #888;
+    margin-top: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .cover-footer {
+    margin-top: auto;
+    padding-top: 32px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .cover-footer .name {
+    font-family: 'Inter', sans-serif;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .cover-footer .links {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5pt;
+    color: #666;
+    line-height: 1.8;
+    text-align: right;
+  }
+
+  /* ── Page header ── */
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    margin-bottom: 32px;
+    border-bottom: 2px solid #1a1a1a;
+  }
+
+  .page-header-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #4338ca;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .page-header-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 8.5pt;
+    color: #999;
+  }
+
+  /* ── Section headings ── */
+  h2 {
+    font-family: 'Inter', sans-serif;
+    font-size: 16pt;
+    font-weight: 800;
+    color: #0f0f0f;
+    margin: 28px 0 6px;
+    letter-spacing: -0.5px;
+  }
+
+  h2:first-of-type { margin-top: 0; }
+
+  h3 {
+    font-family: 'Inter', sans-serif;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 20px 0 6px;
+  }
+
+  p {
+    margin-bottom: 12px;
+    color: #2d2d2d;
+  }
+
+  /* ── Inline code ── */
+  code {
+    font-family: 'Courier New', monospace;
+    font-size: 8.5pt;
+    background: #f3f4f6;
+    padding: 1px 6px;
+    border-radius: 3px;
+    color: #4338ca;
+  }
+
+  /* ── Pull quote / callout ── */
+  .callout {
+    border-left: 4px solid #4338ca;
+    padding: 12px 18px;
+    margin: 18px 0;
+    background: #f8f8ff;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .callout p {
+    margin: 0;
+    font-size: 10pt;
+    color: #312e81;
+    font-style: italic;
+  }
+
+  /* ── Table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 9pt;
+  }
+
+  thead tr {
+    background: #1a1a1a;
+    color: white;
+  }
+
+  thead th {
+    padding: 9px 13px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 8pt;
+    letter-spacing: 0.3px;
+  }
+
+  tbody tr:nth-child(even) { background: #f9f9f9; }
+  tbody tr:nth-child(odd)  { background: #fff; }
+
+  tbody td {
+    padding: 9px 13px;
+    border-bottom: 1px solid #efefef;
+    color: #333;
+    vertical-align: top;
+  }
+
+  tbody tr:last-child td { border-bottom: none; }
+
+  /* ── Tech pill ── */
+  .pill {
+    display: inline-block;
+    background: #eef2ff;
+    color: #4338ca;
+    border-radius: 3px;
+    padding: 1px 7px;
+    font-size: 7.5pt;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    margin: 1px 2px 1px 0;
+  }
+
+  /* ── Page footer ── */
+  .page-footer {
+    margin-top: 36px;
+    padding-top: 12px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Inter', sans-serif;
+    font-size: 7.5pt;
+    color: #aaa;
+  }
+
+  /* ── Two col ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 12px 0;
+  }
+
+  ul {
+    padding-left: 20px;
+    margin-bottom: 12px;
+  }
+
+  ul li {
+    margin-bottom: 5px;
+    color: #2d2d2d;
+  }
+
+  strong { color: #0f0f0f; }
+
+  .section-rule {
+    height: 1px;
+    background: #e5e5e5;
+    margin: 24px 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ COVER ══════════ -->
+<div class="page cover">
+  <div>
+    <div class="cover-top">
+      <div class="project-label">Project Report — Internship Portfolio</div>
+      <div class="cover-title">ReadmitIQ</div>
+      <div class="cover-subtitle">AI-Powered Hospital Readmission Risk Prediction Platform</div>
+    </div>
+
+    <p class="cover-description">
+      ReadmitIQ is a full-stack clinical intelligence platform I built from scratch — starting from raw synthetic EHR data all the way to a production-deployed web application. It predicts the probability of a patient being readmitted to hospital within 30 days of discharge, explains those predictions using SHAP values, and gives clinical teams the tools they need to act on high-risk patients before it's too late.
+    </p>
+
+    <div class="cover-stats">
+      <div class="stat-item">
+        <div class="num">0.9617</div>
+        <div class="lbl">AUC-ROC Score</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">8,039</div>
+        <div class="lbl">Patients in DB</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">22,993</div>
+        <div class="lbl">Synthea EHR Records</div>
+      </div>
+      <div class="stat-item">
+        <div class="num">27+</div>
+        <div class="lbl">API Endpoints</div>
+      </div>
+    </div>
+
+    <div class="cover-meta" style="margin-top: 36px;">
+      <div class="meta-block">
+        <label>Live Application</label>
+        <p class="light">frontend-kappa-six-17.vercel.app</p>
+      </div>
+      <div class="meta-block">
+        <label>GitHub Repository</label>
+        <p class="light">github.com/MeshwaNpatel/readmitiq</p>
+      </div>
+      <div class="meta-block">
+        <label>Backend API Docs</label>
+        <p class="light">patient-readmission-predictor.onrender.com/docs</p>
+      </div>
+      <div class="meta-block">
+        <label>Tech Stack (summary)</label>
+        <p class="light">Databricks · XGBoost · FastAPI · Next.js 16 · Supabase</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div>
+      <div class="name">Meshwa Patel</div>
+      <div style="font-family:'Inter',sans-serif; font-size:8.5pt; color:#666; margin-top:3px;">meshwapatel0013@gmail.com</div>
+    </div>
+    <div class="links">
+      github.com/MeshwaNpatel/readmitiq<br>
+      frontend-kappa-six-17.vercel.app
+    </div>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════ PAGE 2 — WHY I BUILT IT + DATA PIPELINE ══════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-title">ReadmitIQ — Project Report</div>
+    <div class="page-header-num">Page 2 of 5</div>
+  </div>
+
+  <h2>Why I Built This</h2>
+  <p>Hospital readmission is one of the most expensive and preventable problems in healthcare. Around 20% of Medicare patients are readmitted within 30 days of discharge, and most of those readmissions could have been caught earlier if clinicians had better tools. I wanted to build something that wasn't just a model in a notebook — I wanted an actual working platform that a hospital team could use.</p>
+
+  <p>I chose readmission prediction specifically because it's a well-defined ML problem with real clinical impact, and because it gave me a reason to build a complete data pipeline, train a production model, and wrap it in a clinical workflow tool — all in one project. The goal was to show that I can take a problem end-to-end, not just build pieces of it.</p>
+
+  <div class="callout">
+    <p>"I wanted to build something that wasn't just a model in a notebook — an actual working platform that a clinical team could open on day one."</p>
+  </div>
+
+  <div class="section-rule"></div>
+
+  <h2>Data Pipeline — Databricks Medallion Architecture</h2>
+  <p>I started with <strong>Synthea</strong>, an open-source synthetic EHR generator, which produced 22,993 patient records across 5 CSV files: patients, encounters, conditions, medications, and observations. I processed these on Databricks using a Bronze → Silver → Gold Medallion Architecture.</p>
+
+  <h3>Bronze Layer</h3>
+  <p>The Bronze notebooks ingest all five raw Synthea CSVs into Delta Lake tables with no transformations — just raw data preserved with ingestion metadata (<code>_ingested_at</code>, <code>_source_file</code>). The goal here was to never lose the original data.</p>
+
+  <h3>Silver Layer</h3>
+  <p>In Silver, I joined patients with their encounters and conditions, cleaned up durations and timestamps, and — most importantly — created the <strong>30-day readmission label</strong>. I used a PySpark window function to look at each patient's sorted encounter history and flag any inpatient visit that was followed by another inpatient visit within 30 days. That became my target variable: <code>readmitted_30days</code>.</p>
+
+  <h3>Gold Layer</h3>
+  <p>Gold is where the actual ML features get built. I filtered to inpatient-only encounters (clinically correct — only inpatient discharges are relevant for 30-day readmission), then aggregated per-patient statistics. The final Gold table has 14 features and the readmission label, ready for training.</p>
+
+  <table>
+    <thead><tr><th>Feature</th><th>Description</th><th>Why It Matters</th></tr></thead>
+    <tbody>
+      <tr><td><code>age</code></td><td>Patient age</td><td>Older patients have higher readmission risk</td></tr>
+      <tr><td><code>num_emergency_visits</code></td><td>Emergency encounter count</td><td>Strong predictor of instability</td></tr>
+      <tr><td><code>num_inpatient_visits</code></td><td>Inpatient hospitalizations</td><td>Prior hospitalizations predict future ones</td></tr>
+      <tr><td><code>num_chronic_conditions</code></td><td>Total chronic diagnoses</td><td>Disease burden drives readmission</td></tr>
+      <tr><td><code>num_medications</code></td><td>Active medication count</td><td>Polypharmacy increases risk</td></tr>
+      <tr><td><code>days_since_last_visit</code></td><td>Days since most recent encounter</td><td>Recent visits signal active care needs</td></tr>
+      <tr><td><code>avg_visit_duration_hrs</code></td><td>Average encounter duration</td><td>Longer stays indicate severity</td></tr>
+      <tr><td><code>has_diabetes</code>, <code>has_hypertension</code>, <code>has_heart_disease</code>, <code>has_copd</code></td><td>Condition flags</td><td>High-risk comorbidities with known readmission correlation</td></tr>
+    </tbody>
+  </table>
+
+  <div class="page-footer">
+    <div>ReadmitIQ — Meshwa Patel · meshwapatel0013@gmail.com</div>
+    <div>Page 2 of 5</div>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════ PAGE 3 — ML MODEL + BACKEND ══════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-title">ReadmitIQ — Project Report</div>
+    <div class="page-header-num">Page 3 of 5</div>
+  </div>
+
+  <h2>Machine Learning Model</h2>
+  <p>I trained an <strong>XGBoost classifier</strong> on the 8,032 inpatient patients in the Gold dataset. The biggest challenge was class imbalance — only about 10% of patients were actually readmitted within 30 days. I handled this with XGBoost's <code>scale_pos_weight</code> parameter, which I set automatically as the ratio of negative to positive samples. This gave the model a much better sensitivity to the minority class without me having to oversample the data.</p>
+
+  <p>The final model hit an <strong>AUC-ROC of 0.9617</strong>, which I was genuinely surprised by — Synthea patients have clean, structured data, so the signal is strong. In a real clinical deployment I'd expect this to drop, but for a portfolio project it demonstrates the pipeline works correctly end-to-end.</p>
+
+  <h3>SHAP Explainability</h3>
+  <p>One thing I cared a lot about was making the model explainable. A black-box score isn't useful in a clinical context — clinicians need to know <em>why</em> a patient is flagged as high risk. I used <code>shap.TreeExplainer</code> to compute per-patient SHAP values, which show exactly how much each feature contributed to (or reduced) that patient's risk score. In the UI, I display these as a ranked list with proportional bars — red for features increasing risk, green for features decreasing it.</p>
+
+  <p>I also integrated <strong>Groq's llama3-8b-8192</strong> to generate plain-English clinical explanations from the SHAP values and patient data. If Groq is unavailable, a rule-based fallback generates a structured explanation instead — so the feature always works regardless of API availability.</p>
+
+  <div class="section-rule"></div>
+
+  <h2>Backend — FastAPI Service</h2>
+  <p>The backend is a <strong>FastAPI</strong> application that I containerized with Docker and deployed on Render. I made a deliberate decision to commit the trained <code>model.pkl</code> and <code>gold_data.csv</code> directly to the GitHub repo — this means the Docker image is completely self-contained and doesn't depend on any external model registry or storage bucket. It's a trade-off (large repo) but it makes deployment straightforward.</p>
+
+  <p>The XGBoost model and SHAP explainer are loaded once at startup using FastAPI's lifespan context manager and stored as a singleton. Every prediction request hits the same in-memory model instance, which keeps inference fast.</p>
+
+  <h3>API Design</h3>
+  <p>I organized the API into 10 routers, each handling a specific domain. There are 27 endpoints total covering patient CRUD, risk prediction, SHAP values, clinical notes, medications, interventions, a unified activity timeline, analytics, and admin utilities.</p>
+
+  <div class="two-col">
+    <div>
+      <h3>Key Design Decisions</h3>
+      <ul>
+        <li>Every patient edit via <code>PUT /patients/{id}</code> automatically recalculates the risk score and saves a new history snapshot — this is what powers the Risk Trend chart and the Patients to Watch escalation detection</li>
+        <li>The escalation query uses a SQL CTE with <code>ROW_NUMBER() OVER (PARTITION BY patient_id ORDER BY recorded_at DESC)</code> to efficiently find patients whose most recent score exceeds their previous one</li>
+        <li>HIGH-risk patient admissions trigger an automatic email alert via <strong>Resend</strong></li>
+        <li>CORS is configured to accept requests from the Vercel frontend domain</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Database Schema</h3>
+      <table>
+        <thead><tr><th>Table</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><code>patients</code></td><td>8,039 records with 14 ML features + demographics</td></tr>
+          <tr><td><code>patient_risk_history</code></td><td>Risk snapshots over time — powers trend chart and escalation detection</td></tr>
+          <tr><td><code>patient_notes</code></td><td>Clinical notes with author + timestamp</td></tr>
+          <tr><td><code>patient_interventions</code></td><td>Clinical actions with open/done status</td></tr>
+          <tr><td><code>patient_medications</code></td><td>Medication history with active/stopped status</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <div>ReadmitIQ — Meshwa Patel · meshwapatel0013@gmail.com</div>
+    <div>Page 3 of 5</div>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════ PAGE 4 — FRONTEND ══════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-title">ReadmitIQ — Project Report</div>
+    <div class="page-header-num">Page 4 of 5</div>
+  </div>
+
+  <h2>Frontend — Next.js 16 Clinical Dashboard</h2>
+  <p>The frontend is built with <strong>Next.js 16</strong> (App Router), TypeScript, and Tailwind CSS. I used Supabase Auth with a Next.js middleware file that runs on every route — unauthenticated users get redirected to the login page before the page even renders. I ran into one tricky bug here: after login, calling <code>router.push("/")</code> followed by <code>router.refresh()</code> caused a navigation collision in Next.js 16 that crashed the renderer. The fix was to use <code>window.location.href = "/"</code> instead, which forces a full hard reload and ensures the fresh auth cookie reaches the middleware.</p>
+
+  <p>The design system is built around a fixed 260px left sidebar with Material Symbols icons, a sticky TopAppBar per page, and a consistent card pattern (<code>rounded-xl</code>, <code>border-gray-200</code>, <code>shadow-sm</code>). Risk colors follow a consistent semantic system throughout — red for HIGH (≥60%), amber for MEDIUM (30–59%), and indigo for LOW (&lt;30%).</p>
+
+  <h3>Pages Overview</h3>
+  <table>
+    <thead><tr><th>Page</th><th>What it does</th><th>Technical highlights</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Dashboard</strong></td>
+        <td>Overview of all patients — stat cards, risk distribution donut chart, age-risk bar chart, most recent patients table</td>
+        <td>Cold-start detection: if the Render backend is sleeping, shows a wakeup spinner with auto-retry every 5 seconds</td>
+      </tr>
+      <tr>
+        <td><strong>Patients</strong></td>
+        <td>Full paginated patient list with search, risk filter tabs, and date range filter</td>
+        <td>SWR for data fetching with <code>onError</code> cold-start detection; numbered pagination with ellipsis</td>
+      </tr>
+      <tr>
+        <td><strong>Patient Detail</strong></td>
+        <td>Complete patient profile: risk gauge, demographics, SHAP ranked list, AI explanation, trajectory, medications, interventions, notes, unified timeline, PDF download</td>
+        <td>AI explanation and trajectory both auto-load on page open via <code>useEffect</code>; after any edit the page does a full reload so both re-generate automatically with updated data</td>
+      </tr>
+      <tr>
+        <td><strong>Patients to Watch</strong></td>
+        <td>Live escalation dashboard — patients whose risk rose between their last two assessments</td>
+        <td>Threshold filter tabs (any / &gt;5% / &gt;10% / &gt;20%) that re-query the backend; delta badges show exact percentage increase</td>
+      </tr>
+      <tr>
+        <td><strong>Predict</strong></td>
+        <td>Manual risk prediction form — enter patient data, get a real-time risk score with SHAP chart and AI explanation</td>
+        <td>"Load Sample" button fills a realistic high-risk patient profile instantly for demos</td>
+      </tr>
+      <tr>
+        <td><strong>Analytics</strong></td>
+        <td>Population statistics: KPI cards, risk breakdown, cohort analysis by condition group, model retraining</td>
+        <td>Cohort analysis computes average risk and HIGH-risk rate for Diabetes, Hypertension, Heart Disease, COPD, and Multi-Condition groups server-side</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>PDF Report Generation</h3>
+  <p>One feature I'm particularly proud of is the PDF report export on the Patient Detail page. It's entirely client-side using <strong>jsPDF</strong> — no server involvement at all. The report includes a risk score banner, demographics, clinical stats, a SHAP factor table, the AI clinical explanation, a medication risk profile with polypharmacy alerts and drug class context per condition, and a risk score history section that includes a mini line chart drawn entirely with jsPDF's primitive drawing functions. It's multi-page with page numbers and a confidentiality footer on every page.</p>
+
+  <div class="page-footer">
+    <div>ReadmitIQ — Meshwa Patel · meshwapatel0013@gmail.com</div>
+    <div>Page 4 of 5</div>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════════ PAGE 5 — CHALLENGES + STACK + TAKEAWAYS ══════════ -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-title">ReadmitIQ — Project Report</div>
+    <div class="page-header-num">Page 5 of 5</div>
+  </div>
+
+  <h2>Challenges & Decisions I Made Along the Way</h2>
+
+  <p><strong>Supabase password encoding.</strong> My Supabase password contained an <code>@</code> symbol, which broke the <code>DATABASE_URL</code> connection string on Render. The fix was URL-encoding it as <code>%40</code> — a small thing but it took an hour to track down.</p>
+
+  <p><strong>Docker build on Render free tier.</strong> The <code>shap</code> library caused dependency conflicts when building on Python 3.13. I fixed this by switching to <code>python:3.11-slim</code> in the Dockerfile and loosening the version pins in <code>requirements.txt</code> to use <code>&gt;=</code> instead of exact versions, which let pip resolve a compatible set.</p>
+
+  <p><strong>Recharts ResponsiveContainer collapsing.</strong> When I tried to make the Risk Score Trend chart fill its container with <code>flex-1</code>, the Recharts <code>ResponsiveContainer</code> would collapse to zero height. This is a known issue — <code>ResponsiveContainer height="100%"</code> requires an explicit pixel height on the parent. I switched to a fixed <code>h-[350px]</code> container, which solved it.</p>
+
+  <p><strong>Watch tab was empty for all seeded patients.</strong> The escalation SQL query requires at least two risk history snapshots per patient. My seed script only populated the <code>patients</code> table — it didn't create any history entries. I built an admin endpoint (<code>POST /admin/backfill-history</code>) that generates 3–5 ascending history snapshots per patient spread over 60–120 days, which immediately populated the Watch tab with realistic escalation data.</p>
+
+  <div class="section-rule"></div>
+
+  <h2>Full Tech Stack</h2>
+
+  <table>
+    <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+    <tbody>
+      <tr><td>EHR Data</td><td><span class="pill">Synthea</span> <span class="pill">Databricks</span> <span class="pill">PySpark</span> <span class="pill">Delta Lake</span></td></tr>
+      <tr><td>Machine Learning</td><td><span class="pill">XGBoost 2.0</span> <span class="pill">SHAP TreeExplainer</span> <span class="pill">scikit-learn</span> <span class="pill">joblib</span></td></tr>
+      <tr><td>Backend</td><td><span class="pill">FastAPI</span> <span class="pill">SQLAlchemy</span> <span class="pill">Pydantic v2</span> <span class="pill">Python 3.11</span> <span class="pill">Docker</span></td></tr>
+      <tr><td>Database</td><td><span class="pill">Supabase PostgreSQL</span> <span class="pill">pgBouncer pooler</span></td></tr>
+      <tr><td>Auth</td><td><span class="pill">Supabase Auth</span> <span class="pill">JWT</span> <span class="pill">Next.js Middleware</span></td></tr>
+      <tr><td>GenAI</td><td><span class="pill">Groq API</span> <span class="pill">llama3-8b-8192</span> <span class="pill">Rule-based fallback</span></td></tr>
+      <tr><td>Email</td><td><span class="pill">Resend</span></td></tr>
+      <tr><td>Frontend</td><td><span class="pill">Next.js 16</span> <span class="pill">TypeScript</span> <span class="pill">Tailwind CSS</span> <span class="pill">SWR</span></td></tr>
+      <tr><td>Charts & PDF</td><td><span class="pill">Recharts</span> <span class="pill">jsPDF</span></td></tr>
+      <tr><td>Deployment</td><td><span class="pill">Render</span> <span class="pill">Vercel</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-rule"></div>
+
+  <h2>What I Took Away From This</h2>
+
+  <p>This project taught me more about end-to-end ML systems than anything else I've worked on. The actual model training was probably 10% of the work — the rest was data engineering, API design, frontend state management, deployment debugging, and making the whole thing feel like a real product instead of a demo.</p>
+
+  <p>I also learned that the hardest bugs are always at the boundaries between systems — the Supabase password encoding, the <code>router.push</code> crash in Next.js 16, the Recharts container collapsing. None of those had anything to do with ML, but solving them is what made the project actually work in production.</p>
+
+  <p>The feature I'd most want to extend is the risk history tracking — right now it only saves a snapshot when a patient is manually edited, but a real system would re-score patients automatically on a schedule and alert clinicians when risk crosses a threshold. That's a natural next step.</p>
+
+  <div class="section-rule"></div>
+
+  <div class="two-col">
+    <div>
+      <h3>Project Links</h3>
+      <ul>
+        <li><strong>Live App:</strong> frontend-kappa-six-17.vercel.app</li>
+        <li><strong>API Docs:</strong> patient-readmission-predictor.onrender.com/docs</li>
+        <li><strong>GitHub:</strong> github.com/MeshwaNpatel/readmitiq</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><strong>Name:</strong> Meshwa Patel</li>
+        <li><strong>Email:</strong> meshwapatel0013@gmail.com</li>
+        <li><strong>GitHub:</strong> github.com/MeshwaNpatel</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <div>ReadmitIQ — Meshwa Patel · meshwapatel0013@gmail.com</div>
+    <div>Page 5 of 5</div>
+  </div>
+</div>
+
+</body>
+</html>

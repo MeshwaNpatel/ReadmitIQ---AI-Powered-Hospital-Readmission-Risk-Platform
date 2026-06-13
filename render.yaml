@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: patient-readmission-api
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: LLM_MODE
+        value: groq
+      - key: GROQ_MODEL
+        value: llama3-8b-8192
+      - key: DATA_DIR
+        value: ./data
+      - key: GROQ_API_KEY
+        sync: false   # set manually in Render dashboard
+    healthCheckPath: /health
+    autoDeploy: true
